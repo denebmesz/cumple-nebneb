@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Cumple de Tofu! 💙🐶✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --celeste: #bfe6ff;
+      --celeste-fuerte: #5db8f5;
+      --rosa: #ffd6e7;
+      --rosa-fuerte: #ff85b3;
+      --blanco: #ffffff;
+      --texto: #3c4858;
+      --sombra: 0 10px 25px rgba(93, 184, 245, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      color: var(--texto);
+      background: linear-gradient(135deg, #e3f4ff 0%, #ffffff 50%, #ffe8f2 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, .btn {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 1.4rem;
+      opacity: 0.65;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.7; }
+      80% { opacity: 0.7; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      background: linear-gradient(135deg, var(--celeste-fuerte), var(--rosa-fuerte));
+      color: white;
+      border: 3px solid white;
+      border-radius: 50px;
+      padding: 12px 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 133, 179, 0.4);
+      transition: transform 0.25s ease;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 24px 16px 90px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 3px solid var(--celeste);
+      border-radius: 28px;
+      padding: 28px 22px;
+      margin-bottom: 28px;
+      box-shadow: var(--sombra);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card.pink-border {
+      border-color: var(--rosa);
+    }
+
+    .hero {
+      padding-top: 36px;
+      padding-bottom: 36px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--rosa);
+      color: #c93b76;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 6vw, 3rem);
+      color: var(--celeste-fuerte);
+      text-shadow: 2px 2px 0px var(--rosa);
+      margin-bottom: 10px;
+    }
+
+    .duo-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 22px;
+      margin: 22px 0;
+      flex-wrap: wrap;
+    }
+
+    .duo-item {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, var(--celeste-fuerte), var(--rosa-fuerte));
+      animation: bounceSlow 3.2s ease-in-out infinite;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+    }
+
+    .duo-item:nth-child(2) {
+      animation-delay: 1.6s;
+    }
+
+    .duo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      background: white;
+    }
+
+    @keyframes bounceSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--celeste-fuerte), #3ea3eb);
+      color: white;
+      text-decoration: none;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(93, 184, 245, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 20px rgba(93, 184, 245, 0.45);
+    }
+
+    .btn-pink {
+      background: linear-gradient(135deg, var(--rosa-fuerte), #ff66a3);
+      box-shadow: 0 6px 15px rgba(255, 133, 179, 0.35);
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .detail-pill {
+      background: #f4faff;
+      border: 2px dashed var(--celeste-fuerte);
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .detail-pill.pink {
+      background: #fff5f9;
+      border-color: var(--rosa-fuerte);
+    }
+
+    .detail-pill h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: #2b7bb8;
+    }
+
+    .detail-pill.pink h3 {
+      color: #d64582;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .time-box {
+      background: linear-gradient(180deg, var(--celeste), #e6f5ff);
+      border-radius: 18px;
+      padding: 14px 18px;
+      min-width: 78px;
+      border: 2px solid white;
+    }
+
+    .time-box span {
+      display: block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.8rem;
+      color: #2574ae;
+    }
+
+    .question-block {
+      text-align: left;
+      background: #fafdff;
+      border: 2px solid #e1f2ff;
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .question-block p {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #2f5d80;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+    }
+
+    .option-btn {
+      background: white;
+      border: 2px solid var(--celeste);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      color: var(--texto);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover {
+      background: #eef8ff;
+    }
+
+    .option-btn.selected {
+      background: var(--celeste-fuerte);
+      color: white;
+      border-color: var(--celeste-fuerte);
+    }
+
+    #quiz-result {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 20px;
+      background: var(--rosa);
+      color: #9e2256;
+      font-weight: 700;
+      display: none;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .gallery-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .photo-frame {
+      background: white;
+      padding: 8px 8px 20px;
+      border-radius: 16px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+      border: 2px solid var(--rosa);
+      transition: transform 0.25s ease;
+    }
+
+    .photo-frame:hover {
+      transform: rotate(-2deg) scale(1.04);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #f0f8ff;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      z-index: 999;
+      animation: confettiFall 3s linear forwards;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-bg" id="floating-bg"></div>
+
+  <!-- Audio: stateside.mp3 -->
+  <audio id="bg-music" src="./stateside.mp3" preload="auto" loop></audio>
+
+  <button class="music-btn" id="music-toggle">🎵 Play: Stateside</button>
+
+  <div class="container">
+    <!-- PORTADA -->
+    <section class="card hero visible">
+      <span class="badge">✨ Edición Especial Pochacco & Yunho ✨</span>
+      <h1>¡Te invito al Picnic de Tofu! 🐶💙</h1>
+      <p>Prepárate para una tarde linda, muchas risas, snacks y vibra pastel.</p>
+
+      <div class="duo-box">
+        <div class="duo-item">
+          <img src="./pochacco.png" alt="Pochacco">
+        </div>
+        <div class="duo-item">
+          <img src="./yunho.png" alt="Yunho">
+        </div>
+      </div>
+
+      <a href="#detalles" class="btn" id="enter-btn">Abrir invitación 💌</a>
+    </section>
+
+    <!-- INVITACIÓN -->
+    <section class="card pink-border" id="detalles">
+      <h2>🧺 Detalles del Picnic</h2>
+      <div class="details-grid">
+        <div class="detail-pill">
+          <h3>📅 Fecha y Hora</h3>
+          <p><strong>12 de diciembre de 2026</strong><br>1:30 p. m.</p>
+        </div>
+        <div class="detail-pill pink">
+          <h3>📍 Punto de Encuentro</h3>
+          <p><strong>Parque Kennedy</strong><br>Miraflores</p>
+        </div>
+        <div class="detail-pill">
+          <h3>🍓 ¿Qué traer?</h3>
+          <p>Cositas ricas para compartir en el picnic</p>
+        </div>
+        <div class="detail-pill pink">
+          <h3>💸 Regalo Preferencial</h3>
+          <p><strong>¡Dinero!</strong> (Cero estrés eligiendo regalos ✨)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUENTA REGRESIVA -->
+    <section class="card">
+      <h2>⏳ Cuenta regresiva para el gran día</h2>
+      <div class="countdown" id="countdown">
+        <div class="time-box"><span id="days">00</span>Días</div>
+        <div class="time-box"><span id="hours">00</span>Horas</div>
+        <div class="time-box"><span id="minutes">00</span>Min</div>
+        <div class="time-box"><span id="seconds">00</span>Seg</div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="card pink-border" id="quiz-section">
+      <h2>🐶 ¿Qué tanto conoces a Tofu?</h2>
+      <p style="margin-bottom: 16px;">Responde las 6 preguntas y descubre tu nivel de amistad:</p>
+      <div id="quiz-container"></div>
+      <button class="btn btn-pink" id="check-quiz">Ver mi puntaje ✨</button>
+      <div id="quiz-result"></div>
+    </section>
+
+    <!-- GALERÍA (4 FOTOS) -->
+    <section class="card">
+      <h2>📸 Recuerdos & Vibes</h2>
+      <p>Nuestros favoritos reunidos en un solo lugar 💙</p>
+      <div class="gallery-grid">
+        <div class="photo-frame">
+          <img src="./foto1.jpg" alt="Foto 1">
+        </div>
+        <div class="photo-frame">
+          <img src="./foto2.jpg" alt="Foto 2">
+        </div>
+        <div class="photo-frame">
+          <img src="./foto3.jpg" alt="Foto 3">
+        </div>
+        <div class="photo-frame">
+          <img src="./foto4.jpg" alt="Foto 4">
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIRMACIÓN -->
+    <section class="card pink-border">
+      <h2>💌 ¿Nos vemos ahí?</h2>
+      <p style="margin-bottom: 18px;">Confirma tu asistencia para guardar tu espacio en la mantita de picnic.</p>
+      <!-- Cambia 51999999999 por tu número real -->
+      <a class="btn" href="https://wa.me/51999999999?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20al%20picnic%20de%20cumplea%C3%B1os%20de%20Tofu%20el%2012%20de%20diciembre%20%F0%9F%90%B6%F0%9F%92%99" target="_blank">
+        Confirmar por WhatsApp 💬
+      </a>
+    </section>
+  </div>
+
+  <script>
+    const bg = document.getElementById('floating-bg');
+    const icons = ['⭐', '💙', '🩷', '✨', '🐾', '☁️'];
+    for (let i = 0; i < 22; i++) {
+      const span = document.createElement('span');
+      span.className = 'sparkle';
+      span.textContent = icons[i % icons.length];
+      span.style.left = Math.random() * 100 + 'vw';
+      span.style.animationDuration = (8 + Math.random() * 10) + 's';
+      span.style.animationDelay = (Math.random() * 8) + 's';
+      bg.appendChild(span);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.card').forEach(card => observer.observe(card));
+
+    const audio = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-toggle');
+    const enterBtn = document.getElementById('enter-btn');
+    let playing = false;
+
+    function toggleMusic() {
+      if (!playing) {
+        audio.play().then(() => {
+          playing = true;
+          musicBtn.textContent = '⏸️ Pausar música';
+        }).catch((err) => {
+          console.error(err);
+          alert('No se pudo reproducir "stateside.mp3". Revisa que el archivo esté subido junto a index.html con ese nombre exacto en minúsculas.');
+        });
+      } else {
+        audio.pause();
+        playing = false;
+        musicBtn.textContent = '🎵 Play: Stateside';
+      }
+    }
+
+    musicBtn.addEventListener('click', toggleMusic);
+    enterBtn.addEventListener('click', () => {
+      if (!playing) {
+        audio.play().then(() => {
+          playing = true;
+          musicBtn.textContent = '⏸️ Pausar música';
+        }).catch(() => {});
+      }
+    });
+
+    const targetDate = new Date('2026-12-12T13:30:00').getTime();
+    setInterval(() => {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+      if (diff <= 0) return;
+      document.getElementById('days').textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+      document.getElementById('hours').textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }, 1000);
+
+    const questions = [
+      {
+        q: '1. ¿Cuál es su personaje favorito de Sanrio?',
+        options: ['Cinnamoroll', 'Pochacco', 'Kuromi', 'Pompompurin'],
+        answer: 1
+      },
+      {
+        q: '2. ¿Cuál es su banda de K-pop favorita?',
+        options: ['TXT', 'Seventeen', 'ATEEZ', 'EXO'],
+        answer: 2
+      },
+      {
+        q: '3. ¿Qué manía graciosa tiene Tofu?',
+        options: ['Hablar solo', 'Hacer como gatito con las manos', 'Bailar de la nada', 'Hacer sonidos extraños'],
+        answer: 1
+      },
+      {
+        q: '4. ¿Quién es su filósofo favorito?',
+        options: ['Friedrich Nietzsche', 'Michel Foucault', 'Gilles Deleuze', 'Jean-Paul Sartre'],
+        answer: 2
+      },
+      {
+        q: '5. ¿Cuál es su pintor favorito?',
+        options: ['Vincent van Gogh', 'Francis Bacon', 'Rembrandt', 'Claude Monet'],
+        answer: 1
+      },
+      {
+        q: '6. Completa la frase: «SILENCIO FAN DE…»',
+        options: ['Picasso', 'Rembrandt', 'Dalí', 'Caravaggio'],
+        answer: 1
+      }
+    ];
+
+    const userAnswers = new Array(questions.length).fill(null);
+    const quizContainer = document.getElementById('quiz-container');
+
+    questions.forEach((item, qIdx) => {
+      const block = document.createElement('div');
+      block.className = 'question-block';
+      block.innerHTML = `<p>${item.q}</p>`;
+      const optsDiv = document.createElement('div');
+      optsDiv.className = 'options';
+
+      item.options.forEach((opt, oIdx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          userAnswers[qIdx] = oIdx;
+          optsDiv.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+        };
+        optsDiv.appendChild(btn);
+      });
+
+      block.appendChild(optsDiv);
+      quizContainer.appendChild(block);
+    });
+
+    function launchConfetti() {
+      const colors = ['#5db8f5', '#ff85b3', '#ffe066', '#b8f2e6'];
+      for (let i = 0; i < 65; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = colors[i % colors.length];
+        piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4000);
+      }
+    }
+
+    document.getElementById('check-quiz').addEventListener('click', () => {
+      if (userAnswers.includes(null)) {
+        alert('¡Responde las 6 preguntas antes de ver tu puntaje! 🐶');
+        return;
+      }
+      let score = 0;
+      questions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.answer) score++;
+      });
+
+      const res = document.getElementById('quiz-result');
+      res.style.display = 'block';
+
+      if (score >= 4) {
+        res.innerHTML = `🎉 ¡Sacaste ${score}/6! Eres oficialmente parte del círculo íntimo de Tofu (y sabes perfectamente quién es fan de Rembrandt 😭💙).`;
+        launchConfetti();
+      } else {
+        res.innerHTML = `🐶 Sacaste ${score}/6. ¡Tienes que venir al picnic sí o sí para conocer mejor a Tofu!`;
+      }
+    });
+  </script>
+</body>
+</html>
